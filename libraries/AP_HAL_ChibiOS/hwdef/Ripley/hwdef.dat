@@ -1,0 +1,175 @@
+# hw definition file for processing by chibios_hwdef.py
+# RIPLEY FLIGHT COMPUTER
+# DESIGNER: KHOA A. NGUYEN
+# MCU: STM32H723ZGT6
+
+# default to all pins low to avoid ESD issues(will cause the Debug LED on beginning but should be fine). Comment this for now to avoid problem
+# DEFAULTGPIO OUTPUT LOW PULLDOWN 
+
+# MCU class and specific type
+MCU STM32H7xx STM32H723xx
+
+# CRYSTAL FREQUENCY
+OSCILLATOR_HZ 25000000
+
+# BOARD ID. See Tools/AP_Bootloader/board_types.txt
+APJ_BOARD_ID AP_HW_RIPLEY
+
+# FLASH MEMORY
+FLASH_SIZE_KB 1024
+FLASH_RESERVE_START_KB 128
+STORAGE_FLASH_PAGE 6
+define HAL_STORAGE_SIZE 32768
+
+
+# DEBUG/USB -----------------------------------------------------------------------------------------------------------------------------------------------------
+
+# SWD 
+PA13 JTMS-SWDIO SWD
+PA14 JTCK-SWCLK SWD
+
+# USB
+PA11 OTG_FS_DM OTG1
+PA12 OTG_FS_DP OTG1
+
+# ST-Link VCP debug UART
+PC10 UART4_TX UART4
+PC11 UART4_RX UART4
+
+# Telemetry Serial -----------------------------------------------------------------------------------------------------------------------------------------------------
+
+# UART7
+PE7 UART7_RX UART7
+PE8 UART7_TX UART7
+
+# UART9
+PG0 UART9_RX UART9
+PG1 UART9_TX UART9
+
+# Sensor -----------------------------------------------------------------------------------------------------------------------------------------------------
+
+# SPI4
+PE2 SPI4_SCK  SPI4
+PE5 SPI4_MISO SPI4
+PE6 SPI4_MOSI SPI4
+# Sensor chip-select pins
+PE0 BARO_CS       CS
+PE1 MAG_CS        CS
+PE3 IMU1_ACC_CS   CS
+PE4 IMU1_GYRO_CS  CS
+
+#I2C1
+PB8 I2C1_SCL I2C1
+PB9 I2C1_SDA I2C1
+
+# Sensor interrupts
+PB3 GYRO_INT INPUT
+PB4 ACC_INT  INPUT
+PG15 MAG_INT  INPUT
+
+# External Connections -----------------------------------------------------------------------------------------------------------------------------------------------------
+# UART2 (May need to adjust depend on i want USART/UART/RS485 flow)
+PD3 USART2_CTS USART2
+PD4 USART2_RTS USART2
+PD5 USART2_TX  USART2
+PD6 USART2_RX  USART2
+
+# CAN bus
+PD0  CAN1_RX CAN1
+PD1  CAN1_TX CAN1
+PC12 GPIO_CAN1_STANDBY OUTPUT LOW PULLUP
+
+# I2C4
+PB6 I2C4_SCL I2C4
+PB7 I2C4_SDA I2C4
+
+# SPI6
+PG13 SPI6_SCK  SPI6
+PG12 SPI6_MISO SPI6
+PG14 SPI6_MOSI SPI6
+
+# Separate software-controlled chip selects
+PG10 SPI6_CS1 CS
+PG11 SPI6_CS2 CS
+
+# Serial Order -----------------------------------------------------------------------------------------------------------------------------------------------------
+SERIAL_ORDER OTG1 UART4 UART7 UART9 USART2 
+I2C_ORDER I2C1 I2C4
+
+# PWM -----------------------------------------------------------------------------------------------------------------------------------------------------
+
+# onnector 1
+# TIM1
+PA8 TIM1_CH1 TIM1 PWM(1)
+PA9 TIM1_CH2 TIM1 PWM(2)
+# TIM12
+PB14 TIM12_CH1 TIM12 PWM(3)
+PB15 TIM12_CH2 TIM12 PWM(4)
+
+# Connector 2
+# TIM4
+PD12 TIM4_CH1 TIM4 PWM(5)
+PD13 TIM4_CH2 TIM4 PWM(6)
+PD14 TIM4_CH3 TIM4 PWM(7)
+PD15 TIM4_CH4 TIM4 PWM(8)
+
+# Connector 3
+# TIM8
+PC6 TIM8_CH1 TIM8 PWM(9)
+PC7 TIM8_CH2 TIM8 PWM(10)
+PC8 TIM8_CH3 TIM8 PWM(11)
+PC9 TIM8_CH4 TIM8 PWM(12)
+
+# Analog-----------------------------------------------------------------------------------------------------------------------------------------------------
+# VBAT Sensing
+PF11 VBAT_VSENSE ADC1 SCALE(1)
+PB1 VBAT_ISENSE ADC1 SCALE(1)
+
+# Rail Current Sensing
+PA2 ISENSE_3V3 ADC1 SCALE(1)
+PA5 ISENSE_5V  ADC1 SCALE(1)
+
+# LEDs -----------------------------------------------------------------------------------------------------------------------------------------------------
+#LED in drain config to on
+PE12 LED_RED OUTPUT HIGH
+PE13 LED_YELLOW OUTPUT HIGH
+PE14 LED_GREEN OUTPUT HIGH
+
+define HAL_GPIO_PIN_LED HAL_GPIO_PIN_LED_GREEN
+define HAL_GPIO_LED_ON 0
+# only choose one for now, but later on, if i want multiple LED hten i need to rewrite backend LED
+
+# Buzzer -----------------------------------------------------------------------------------------------------------------------------------------------------
+PE11 BUZZER OUTPUT GPIO(80) LOW
+define HAL_BUZZER_PIN 80
+
+# Button/Switch ----------------------------------------------------------------------------------------------------------------------------------------------------
+# already have external pullup
+PG3 USER_BUTTON1 INPUT GPIO(81)
+PG4 USER_BUTTON2 INPUT GPIO(82)
+
+#doesn't have external pullup
+PG5 SWITCH_BIT2 INPUT PULLUP GPIO(83)
+PG6 SWITCH_BIT1 INPUT PULLUP GPIO(84)
+PG7 SWITCH_BIT0 INPUT PULLUP GPIO(85)
+
+# QSPI ----------------------------------------------------------------------------------------------------------------------------------------------------
+#PF0 OCTOSPIM_P2_IO0 OCTOSPI2
+#PF1 OCTOSPIM_P2_IO1 OCTOSPI2
+#PF2 OCTOSPIM_P2_IO2 OCTOSPI2
+#PF3 OCTOSPIM_P2_IO3 OCTOSPI2
+#PF4 OCTOSPIM_P2_CLK OCTOSPI2
+#PC13 QSPI_P2_CS CS
+#PF5 QSPI_P2_RST OUTPUT HIGH
+
+#PF6  OCTOSPIM_P1_IO3 OCTOSPI1
+#PF7  OCTOSPIM_P1_IO2 OCTOSPI1
+#PF8  OCTOSPIM_P1_IO0 OCTOSPI1
+#PF9  OCTOSPIM_P1_IO1 OCTOSPI1
+#PF10 OCTOSPIM_P1_CLK OCTOSPI1
+#PC3  QSPI_P1_CS CS
+#PC2 QSPI_P1_RST OUTPUT HIGH
+
+# SYSTEM -----------------------------------------------------------------------------------------------------------------------------------------------------
+define HAL_SCHEDULER_LOOP_DELAY_ENABLED 1
+define HAL_MONITOR_THREAD_ENABLED 1

@@ -681,6 +681,8 @@ AP_HW_SED_UGNSS                      7153
 AP_HW_TYKHO_TLS7V2                   7170
 AP_HW_TYKHO_TLS7-Wing                7171
 
+#CUSTOM BOARD
+AP_HW_RIPLEY                   7172
 # please fill gaps in the above ranges rather than adding past ID #7199
 
 
