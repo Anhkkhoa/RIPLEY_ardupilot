@@ -21,6 +21,110 @@ FLASH_RESERVE_START_KB 128
 STORAGE_FLASH_PAGE 6
 define HAL_STORAGE_SIZE 32768
 
+# The H723 has 1 MiB of internal flash and 128 KiB erase sectors.  Keep the
+# bootloader and two-sector parameter storage, and use ArduPilot's standard
+# reduced feature set so the flight application fits in the remaining space.
+# This retains the core Copter, Quad-X, MAVLink, EKF, GPS and battery support.
+include ../include/minimize_features.inc
+
+# Ripley internal-flash Copter profile.  Preserve the core flight stack and
+# the interfaces needed for a Quad-X with serial ExpressLRS, while excluding
+# payload/vehicle features that are not part of this aircraft.
+define HAL_MAX_CAN_PROTOCOL_DRIVERS 0
+define HAL_CANMANAGER_ENABLED 0
+define HAL_ENABLE_DRONECAN_DRIVERS 0
+define AP_NETWORKING_ENABLED 0
+define AP_SCRIPTING_ENABLED 0
+define AP_AIRSPEED_ENABLED 0
+undef AP_AIRSPEED_MS4525_ENABLED
+define AP_AIRSPEED_MS4525_ENABLED 0
+undef AP_AIRSPEED_ASP5033_ENABLED
+define AP_AIRSPEED_ASP5033_ENABLED 0
+undef AP_AIRSPEED_ANALOG_ENABLED
+define AP_AIRSPEED_ANALOG_ENABLED 0
+undef AP_AIRSPEED_MS5525_ENABLED
+define AP_AIRSPEED_MS5525_ENABLED 0
+undef AP_AIRSPEED_SDP3X_ENABLED
+define AP_AIRSPEED_SDP3X_ENABLED 0
+undef AP_AIRSPEED_NMEA_ENABLED
+define AP_AIRSPEED_NMEA_ENABLED 0
+define AP_CAMERA_ENABLED 0
+define AP_OPTICALFLOW_ENABLED 0
+define AP_RANGEFINDER_ENABLED 0
+define HAL_PROXIMITY_ENABLED 0
+define HAL_VISUALODOM_ENABLED 0
+define AP_EXTERNAL_AHRS_ENABLED 0
+define AP_EXTERNAL_CONTROL_ENABLED 0
+define AP_TEMPERATURE_SENSOR_ENABLED 0
+define AC_PRECLAND_ENABLED 0
+define HAL_RALLY_ENABLED 0
+define AP_RPM_ENABLED 0
+define AP_ADVANCEDFAILSAFE_ENABLED 0
+define HAL_PARACHUTE_ENABLED 0
+define AP_BOOTLOADER_FLASHING_ENABLED 0
+
+# Only the analog battery monitor is fitted.
+define AP_BATTERY_BACKEND_DEFAULT_ENABLED 0
+define AP_BATTERY_ANALOG_ENABLED 1
+undef AP_BATTERY_SUM_ENABLED
+define AP_BATTERY_SUM_ENABLED 0
+undef AP_BATTERY_SYNTHETIC_CURRENT_ENABLED
+define AP_BATTERY_SYNTHETIC_CURRENT_ENABLED 0
+undef AP_BATTERY_SMBUS_ENABLED
+define AP_BATTERY_SMBUS_ENABLED 0
+undef AP_BATTERY_SMBUS_GENERIC_ENABLED
+define AP_BATTERY_SMBUS_GENERIC_ENABLED 0
+undef AP_BATTERY_SMBUS_NEODESIGN_ENABLED
+define AP_BATTERY_SMBUS_NEODESIGN_ENABLED 0
+undef AP_BATTERY_SMBUS_SUI_ENABLED
+define AP_BATTERY_SMBUS_SUI_ENABLED 0
+undef AP_BATTERY_SMBUS_MAXELL_ENABLED
+define AP_BATTERY_SMBUS_MAXELL_ENABLED 0
+undef AP_BATTERY_SMBUS_ROTOYE_ENABLED
+define AP_BATTERY_SMBUS_ROTOYE_ENABLED 0
+define AP_BATT_MONITOR_MAX_INSTANCES 1
+
+# Ripley is a quadcopter, not a generic multi-frame or helicopter target.
+define AP_MOTORS_FRAME_DEFAULT_ENABLED 0
+define AP_MOTORS_FRAME_QUAD_ENABLED 1
+undef AP_MOTORS_FRAME_HEXA_ENABLED
+define AP_MOTORS_FRAME_HEXA_ENABLED 0
+undef AP_MOTORS_FRAME_OCTA_ENABLED
+define AP_MOTORS_FRAME_OCTA_ENABLED 0
+define AP_MOTORS_TRI_ENABLED 0
+
+# Keep CRSF input and telemetry for ExpressLRS; remove unused RC decoders.
+define AP_RCPROTOCOL_BACKEND_DEFAULT_ENABLED 0
+define AP_RCPROTOCOL_CRSF_ENABLED 1
+undef HAL_CRSF_TELEM_ENABLED
+define HAL_CRSF_TELEM_ENABLED 1
+
+# Retain Stabilize, AltHold, Loiter, Land and RTL.  Remove specialized modes.
+define AUTOTUNE_ENABLED 0
+define AP_MISSION_ENABLED 0
+define MODE_ACRO_ENABLED 0
+define MODE_AUTO_ENABLED 0
+define MODE_BRAKE_ENABLED 0
+define MODE_CIRCLE_ENABLED 0
+define MODE_DRIFT_ENABLED 0
+define MODE_FLIP_ENABLED 0
+define MODE_FOLLOW_ENABLED 0
+define MODE_GUIDED_ENABLED 0
+define MODE_GUIDED_NOGPS_ENABLED 0
+define MODE_POSHOLD_ENABLED 0
+define MODE_SMARTRTL_ENABLED 0
+define MODE_SPORT_ENABLED 0
+define MODE_SYSTEMID_ENABLED 0
+define MODE_THROW_ENABLED 0
+define MODE_ZIGZAG_ENABLED 0
+define MODE_TURTLE_ENABLED 0
+define MODE_FLOWHOLD_ENABLED 0
+define MODE_AUTOROTATE_ENABLED 0
+
+define BARO_MAX_INSTANCES 1
+define COMPASS_MAX_SENSORS 1
+define INS_MAX_INSTANCES 1
+
 
 # DEBUG/USB -----------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -29,8 +133,8 @@ PA13 JTMS-SWDIO SWD
 PA14 JTCK-SWCLK SWD
 
 # USB
-PA11 OTG_FS_DM OTG1
-PA12 OTG_FS_DP OTG1
+PA11 OTG_HS_DM OTG1
+PA12 OTG_HS_DP OTG1
 
 # ST-Link VCP debug UART
 PC10 UART4_TX UART4
@@ -43,8 +147,8 @@ PE7 UART7_RX UART7
 PE8 UART7_TX UART7
 
 # UART9
-PG0 UART9_RX UART9
-PG1 UART9_TX UART9
+PG0 UART9_RX UART9 NODMA
+PG1 UART9_TX UART9 NODMA
 
 # Sensor -----------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -89,8 +193,8 @@ PG12 SPI6_MISO SPI6
 PG14 SPI6_MOSI SPI6
 
 # Separate software-controlled chip selects
-PG10 SPI6_CS1 CS
-PG11 SPI6_CS2 CS
+PG10 EXT1_CS CS
+PG11 EXT2_CS CS
 
 # Serial Order -----------------------------------------------------------------------------------------------------------------------------------------------------
 SERIAL_ORDER OTG1 UART4 UART7 UART9 USART2 
@@ -103,8 +207,8 @@ I2C_ORDER I2C1 I2C4
 PA8 TIM1_CH1 TIM1 PWM(1)
 PA9 TIM1_CH2 TIM1 PWM(2)
 # TIM12
-PB14 TIM12_CH1 TIM12 PWM(3)
-PB15 TIM12_CH2 TIM12 PWM(4)
+PB14 TIM12_CH1 TIM12 PWM(3) NODMA
+PB15 TIM12_CH2 TIM12 PWM(4) NODMA
 
 # Connector 2
 # TIM4
@@ -136,7 +240,6 @@ PE13 LED_YELLOW OUTPUT HIGH
 PE14 LED_GREEN OUTPUT HIGH
 
 define HAL_GPIO_PIN_LED HAL_GPIO_PIN_LED_GREEN
-define HAL_GPIO_LED_ON 0
 # only choose one for now, but later on, if i want multiple LED hten i need to rewrite backend LED
 
 # Buzzer -----------------------------------------------------------------------------------------------------------------------------------------------------

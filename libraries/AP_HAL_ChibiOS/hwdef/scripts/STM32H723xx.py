@@ -54,7 +54,9 @@ mcu = {
 
     'DEFINES' : {
         'HAL_HAVE_HARDWARE_DOUBLE' : '1',
-        'HAL_WITH_MCU_MONITORING' : '1',
+        # This ArduPilot branch monitors H7 MCUs through ADCD3, but the
+        # ChibiOS H723 ADC driver does not expose ADCD3.
+        'HAL_WITH_MCU_MONITORING' : '0',
         'STM32H7' : '1',
     }
 }
@@ -122,6 +124,7 @@ ADC2_map = {
 AltFunction_map = {
 	# format is PIN:FUNCTION : AFNUM
 	# extracted from h723.txt
+
 	"PA0:ETH_RMII_CRS"       	:	11,
 	"PA0:EVENTOUT"      	:	15,
 	"PA0:FMC_A19"       	:	12,
@@ -993,4 +996,26 @@ AltFunction_map = {
 	"PG11:ETH_RMII_TX_EN"	:	11,
 	"PG13:ETH_MII_TXD0" 	:	11,
 	"PG13:ETH_RMII_TXD0"	:	11,
+
+	#MORE MORE MORE MORE MORE MORE
+
+	# OCTOSPI pins used by Ripley
+	"PF0:OCTOSPIM_P2_IO0"  : 9,
+	"PF1:OCTOSPIM_P2_IO1"  : 9,
+	"PF2:OCTOSPIM_P2_IO2"  : 9,
+	"PF3:OCTOSPIM_P2_IO3"  : 9,
+	"PF4:OCTOSPIM_P2_CLK"  : 9,
+	"PF6:OCTOSPIM_P1_IO3"  : 10,
+	"PF7:OCTOSPIM_P1_IO2"  : 10,
+	"PF8:OCTOSPIM_P1_IO0"  : 10,
+	"PF9:OCTOSPIM_P1_IO1"  : 10,
+	"PF10:OCTOSPIM_P1_CLK" : 9,
+
+	"PG0:UART9_RX"   : 11,
+	"PG1:UART9_TX"   : 11,
+	"PG12:SPI6_MISO" : 5,
+	"PG13:SPI6_SCK"  : 5,
+	"PG14:SPI6_MOSI" : 5,
+
+
 }

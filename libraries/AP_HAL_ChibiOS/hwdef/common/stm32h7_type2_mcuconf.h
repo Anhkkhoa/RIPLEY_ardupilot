@@ -198,11 +198,11 @@
 #define STM32_PLL2_DIVQ_VALUE               8
 #define STM32_PLL2_DIVR_VALUE               2
 
-// PLL3 provides peripheral clocks close to the 8/16MHz configuration
+// PLL3 R provides a 47.5MHz ADC/I2C clock, below the 50MHz ADC limit
 #define STM32_PLL3_DIVN_VALUE               76
 #define STM32_PLL3_DIVP_VALUE               2
 #define STM32_PLL3_DIVQ_VALUE               2
-#define STM32_PLL3_DIVR_VALUE               4
+#define STM32_PLL3_DIVR_VALUE               8
 #endif // clock selection
 
 /*

@@ -534,7 +534,9 @@ def write_dma_header(f, peripheral_list, mcu_type, dma_exclude=[],
 
     # now generate UARTDriver.cpp DMA config lines
     f.write("\n\n// generated UART DMA configuration lines\n")
-    for u in range(1, 9):
+    # H7 type-2 devices can expose UART9 and USART10.  They still need
+    # explicit "false, 0, 0" configuration when marked NODMA.
+    for u in range(1, 11):
         key = None
         if 'USART%u_TX' % u in peripheral_list:
             key = 'USART%u' % u
@@ -614,4 +616,3 @@ if __name__ == '__main__':
 
     f = open("dma.h", "w")
     write_dma_header(f, plist, mcu_type)
-
