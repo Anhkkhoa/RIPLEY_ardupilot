@@ -140,6 +140,16 @@
 #define STM32_PLLSRC                        STM32_PLLSRC_HSE_CK
 #define STM32_CKPERSEL                      STM32_CKPERSEL_HSE_CK
 
+#elif STM32_HSECLK == 25000000U
+// 25MHz HSE used by STM32H723 boards such as Ripley
+#define STM32_HSE_ENABLED                   TRUE
+#define STM32_HSI_ENABLED                   FALSE
+#define STM32_PLL1_DIVM_VALUE               5
+#define STM32_PLL2_DIVM_VALUE               5
+#define STM32_PLL3_DIVM_VALUE               5
+#define STM32_PLLSRC                        STM32_PLLSRC_HSE_CK
+#define STM32_CKPERSEL                      STM32_CKPERSEL_HSE_CK
+
 #else
 #error "Unsupported HSE clock"
 #endif
@@ -172,6 +182,25 @@
 #define STM32_PLL2_DIVR_VALUE               2
 
 #define STM32_PLL3_DIVN_VALUE               192
+#define STM32_PLL3_DIVQ_VALUE               2
+#define STM32_PLL3_DIVR_VALUE               4
+
+#elif STM32_HSECLK == 25000000U
+// PLL1: 25/5*80 = 400MHz system clock
+#define STM32_PLL1_DIVN_VALUE               80
+#define STM32_PLL1_DIVP_VALUE               1
+#define STM32_PLL1_DIVQ_VALUE               6
+#define STM32_PLL1_DIVR_VALUE               4
+
+// PLL2 Q provides the 80MHz FDCAN clock
+#define STM32_PLL2_DIVN_VALUE               128
+#define STM32_PLL2_DIVP_VALUE               3
+#define STM32_PLL2_DIVQ_VALUE               8
+#define STM32_PLL2_DIVR_VALUE               2
+
+// PLL3 provides peripheral clocks close to the 8/16MHz configuration
+#define STM32_PLL3_DIVN_VALUE               76
+#define STM32_PLL3_DIVP_VALUE               2
 #define STM32_PLL3_DIVQ_VALUE               2
 #define STM32_PLL3_DIVR_VALUE               4
 #endif // clock selection
